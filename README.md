@@ -68,7 +68,7 @@ If you don't have Node.js installed:Or directly:
 
 ```bash
 
-git clone <repository-url>## API Endpoints Tested
+git clone https://github.com/lupusludensest/interactive-ventures-api-testing.git ## API Endpoints Tested
 
 cd interactive_ventures_api_testing
 

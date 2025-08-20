@@ -11,7 +11,7 @@ Follow these steps to quickly set up and run the API tests using Playwright.
 ### 1. Clone the repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/lupusludensest/interactive-ventures-api-testing.git
 cd interactive_ventures_api_testing
 ```
 
