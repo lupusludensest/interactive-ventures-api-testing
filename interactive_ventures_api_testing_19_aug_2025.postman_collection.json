@@ -1,0 +1,1144 @@
+{
+	"info": {
+		"_postman_id": "ff6b132e-16ca-4443-8553-aebcc2eb6fe8",
+		"name": "interactive_ventures_api_testing_19_aug_2025",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "8198579"
+	},
+	"item": [
+		{
+			"name": "Get Users by Gender male",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const jsonData = pm.response.json();\r",
+							"\r",
+							"// errorCode is a required integer\r",
+							"pm.test(\"errorCode is a required integer\", function () {\r",
+							"    pm.expect(jsonData).to.have.property(\"errorCode\");\r",
+							"    pm.expect(jsonData.errorCode, \"errorCode is not an integer\").to.be.a(\"number\").and.satisfy(Number.isInteger);\r",
+							"});\r",
+							"\r",
+							"// isSuccess is a required boolean\r",
+							"pm.test(\"isSuccess is a required boolean\", function () {\r",
+							"    pm.expect(jsonData).to.have.property(\"isSuccess\");\r",
+							"    pm.expect(jsonData.isSuccess, \"isSuccess is not a boolean\").to.be.a(\"boolean\");\r",
+							"});\r",
+							"\r",
+							"// errorMessage is optional (can be string or undefined or null)\r",
+							"pm.test(\"errorMessage is string, null, or undefined\", function () {\r",
+							"    pm.expect(\r",
+							"        jsonData.errorMessage === undefined ||\r",
+							"        jsonData.errorMessage === null ||\r",
+							"        typeof jsonData.errorMessage === \"string\",\r",
+							"        \"errorMessage is neither string, null, nor undefined\"\r",
+							"    ).to.be.true; // Added missing closing parenthesis\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}users?gender=male",
+					"host": [
+						"{{baseUrl}}users"
+					],
+					"query": [
+						{
+							"key": "gender",
+							"value": "male"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Users by Gender female",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const jsonData = pm.response.json();\r",
+							"\r",
+							"// errorCode is a required integer\r",
+							"pm.test(\"errorCode is a required integer\", function () {\r",
+							"    pm.expect(jsonData).to.have.property(\"errorCode\");\r",
+							"    pm.expect(jsonData.errorCode, \"errorCode is not an integer\").to.be.a(\"number\").and.satisfy(Number.isInteger);\r",
+							"});\r",
+							"\r",
+							"// isSuccess is a required boolean\r",
+							"pm.test(\"isSuccess is a required boolean\", function () {\r",
+							"    pm.expect(jsonData).to.have.property(\"isSuccess\");\r",
+							"    pm.expect(jsonData.isSuccess, \"isSuccess is not a boolean\").to.be.a(\"boolean\");\r",
+							"});\r",
+							"\r",
+							"// errorMessage is optional (can be string or undefined or null)\r",
+							"pm.test(\"errorMessage is string, null, or undefined\", function () {\r",
+							"    pm.expect(\r",
+							"        jsonData.errorMessage === undefined ||\r",
+							"        jsonData.errorMessage === null ||\r",
+							"        typeof jsonData.errorMessage === \"string\",\r",
+							"        \"errorMessage is neither string, null, nor undefined\"\r",
+							"    ).to.be.true;\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}users?gender=female",
+					"host": [
+						"{{baseUrl}}users"
+					],
+					"query": [
+						{
+							"key": "gender",
+							"value": "female"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get User Info by ID 10 male",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const jsonData = pm.response.json();\r",
+							"const user = jsonData.user;\r",
+							"\r",
+							"// Extract ID from the request URL\r",
+							"const requestUrl = pm.request.url.toString();\r",
+							"const idFromUrl = parseInt(requestUrl.split('/').pop(), 10);\r",
+							"\r",
+							"// Check returned ID matches ID from URL\r",
+							"pm.test(\"User ID matches ID in URL\", function () {\r",
+							"    pm.expect(user.id, \"Returned user.id does not match ID in URL: expected \" + idFromUrl + \", got \" + user.id)\r",
+							"      .to.eql(idFromUrl);\r",
+							"});\r",
+							"\r",
+							"// Check ID is a positive integer\r",
+							"pm.test(\"User ID is a positive integer\", function () {\r",
+							"    pm.expect(user.id, \"ID is not a positive integer: found '\" + user.id + \"'\").to.be.a(\"number\").and.above(0);\r",
+							"});\r",
+							"\r",
+							"// Check user name is a string\r",
+							"pm.test(\"User name is a string\", function () {\r",
+							"    pm.expect(user.name, \"Name is not a string: found '\" + user.name + \"'\").to.be.a(\"string\");\r",
+							"});\r",
+							"\r",
+							"// Check city is a string\r",
+							"pm.test(\"User city is a string\", function () {\r",
+							"    pm.expect(user.city, \"City is not a string: found '\" + user.city + \"'\").to.be.a(\"string\");\r",
+							"});\r",
+							"\r",
+							"// Check gender against updated enum\r",
+							"pm.test(\"User has valid gender\", function () {\r",
+							"    pm.expect([\"male\", \"female\", \"magic\", \"McCloud\"], \"Gender is not valid: found '\" + user.gender + \"'\").to.include(user.gender);\r",
+							"});\r",
+							"\r",
+							"// Check age is an integer (and within reasonable range if you want)\r",
+							"pm.test(\"User age is a positive integer\", function () {\r",
+							"    pm.expect(user.age, \"Age is not an integer or negative: found '\" + user.age + \"'\").to.be.a(\"number\").and.satisfy(Number.isInteger).and.above(0);\r",
+							"});\r",
+							"pm.test(\"User age is within reasonable range\", function () {\r",
+							"    pm.expect(user.age, \"Age is not in range 0-150: found '\" + user.age + \"'\").to.be.within(0, 150);\r",
+							"});\r",
+							"\r",
+							"// Check registrationDate is a valid ISO date-time string\r",
+							"pm.test(\"User registrationDate is valid ISO date-time\", function () {\r",
+							"    pm.expect(user.registrationDate, \"registrationDate is missing\").to.be.a(\"string\");\r",
+							"\r",
+							"    const regDate = new Date(user.registrationDate);\r",
+							"    pm.expect(isNaN(regDate.getTime()), \"registrationDate is not a valid date: found '\" + user.registrationDate + \"'\").to.equal(false);\r",
+							"\r",
+							"    // Optional: Check registrationDate is in reasonable range\r",
+							"    const minDate = new Date(\"1900-01-01T00:00:00Z\");\r",
+							"    const maxDate = new Date();\r",
+							"    pm.expect(regDate >= minDate && regDate <= maxDate, \"registrationDate is out of allowed range: found '\" + user.registrationDate + \"'\")\r",
+							"        .to.equal(true);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}user/10",
+					"host": [
+						"{{baseUrl}}user"
+					],
+					"path": [
+						"10"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get User Info by ID 15 male",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const jsonData = pm.response.json();\r",
+							"const user = jsonData.user;\r",
+							"\r",
+							"// Extract ID from the request URL\r",
+							"const requestUrl = pm.request.url.toString();\r",
+							"const idFromUrl = parseInt(requestUrl.split('/').pop(), 10);\r",
+							"\r",
+							"// Check returned ID matches ID from URL\r",
+							"pm.test(\"User ID matches ID in URL\", function () {\r",
+							"    pm.expect(user.id, \"Returned user.id does not match ID in URL: expected \" + idFromUrl + \", got \" + user.id)\r",
+							"      .to.eql(idFromUrl);\r",
+							"});\r",
+							"\r",
+							"// Check ID is a positive integer\r",
+							"pm.test(\"User ID is a positive integer\", function () {\r",
+							"    pm.expect(user.id, \"ID is not a positive integer: found '\" + user.id + \"'\").to.be.a(\"number\").and.above(0);\r",
+							"});\r",
+							"\r",
+							"// Check user name is a string\r",
+							"pm.test(\"User name is a string\", function () {\r",
+							"    pm.expect(user.name, \"Name is not a string: found '\" + user.name + \"'\").to.be.a(\"string\");\r",
+							"});\r",
+							"\r",
+							"// Check city is a string\r",
+							"pm.test(\"User city is a string\", function () {\r",
+							"    pm.expect(user.city, \"City is not a string: found '\" + user.city + \"'\").to.be.a(\"string\");\r",
+							"});\r",
+							"\r",
+							"// Check gender against updated enum\r",
+							"pm.test(\"User has valid gender\", function () {\r",
+							"    pm.expect([\"male\", \"female\", \"magic\", \"McCloud\"], \"Gender is not valid: found '\" + user.gender + \"'\").to.include(user.gender);\r",
+							"});\r",
+							"\r",
+							"// Check age is an integer (and within reasonable range if you want)\r",
+							"pm.test(\"User age is a positive integer\", function () {\r",
+							"    pm.expect(user.age, \"Age is not an integer or negative: found '\" + user.age + \"'\").to.be.a(\"number\").and.satisfy(Number.isInteger).and.above(0);\r",
+							"});\r",
+							"pm.test(\"User age is within reasonable range\", function () {\r",
+							"    pm.expect(user.age, \"Age is not in range 0-150: found '\" + user.age + \"'\").to.be.within(0, 150);\r",
+							"});\r",
+							"\r",
+							"// Check registrationDate is a valid ISO date-time string\r",
+							"pm.test(\"User registrationDate is valid ISO date-time\", function () {\r",
+							"    pm.expect(user.registrationDate, \"registrationDate is missing\").to.be.a(\"string\");\r",
+							"\r",
+							"    const regDate = new Date(user.registrationDate);\r",
+							"    pm.expect(isNaN(regDate.getTime()), \"registrationDate is not a valid date: found '\" + user.registrationDate + \"'\").to.equal(false);\r",
+							"\r",
+							"    // Optional: Check registrationDate is in reasonable range\r",
+							"    const minDate = new Date(\"1900-01-01T00:00:00Z\");\r",
+							"    const maxDate = new Date();\r",
+							"    pm.expect(regDate >= minDate && regDate <= maxDate, \"registrationDate is out of allowed range: found '\" + user.registrationDate + \"'\")\r",
+							"        .to.equal(true);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}user/15",
+					"host": [
+						"{{baseUrl}}user"
+					],
+					"path": [
+						"15"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get User Info by ID 33 male",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const jsonData = pm.response.json();\r",
+							"const user = jsonData.user;\r",
+							"\r",
+							"// Extract ID from the request URL\r",
+							"const requestUrl = pm.request.url.toString();\r",
+							"const idFromUrl = parseInt(requestUrl.split('/').pop(), 10);\r",
+							"\r",
+							"// Check returned ID matches ID from URL\r",
+							"pm.test(\"User ID matches ID in URL\", function () {\r",
+							"    pm.expect(user.id, \"Returned user.id does not match ID in URL: expected \" + idFromUrl + \", got \" + user.id)\r",
+							"      .to.eql(idFromUrl);\r",
+							"});\r",
+							"\r",
+							"// Check ID is a positive integer\r",
+							"pm.test(\"User ID is a positive integer\", function () {\r",
+							"    pm.expect(user.id, \"ID is not a positive integer: found '\" + user.id + \"'\").to.be.a(\"number\").and.above(0);\r",
+							"});\r",
+							"\r",
+							"// Check user name is a string\r",
+							"pm.test(\"User name is a string\", function () {\r",
+							"    pm.expect(user.name, \"Name is not a string: found '\" + user.name + \"'\").to.be.a(\"string\");\r",
+							"});\r",
+							"\r",
+							"// Check city is a string\r",
+							"pm.test(\"User city is a string\", function () {\r",
+							"    pm.expect(user.city, \"City is not a string: found '\" + user.city + \"'\").to.be.a(\"string\");\r",
+							"});\r",
+							"\r",
+							"// Check gender against updated enum\r",
+							"pm.test(\"User has valid gender\", function () {\r",
+							"    pm.expect([\"male\", \"female\", \"magic\", \"McCloud\"], \"Gender is not valid: found '\" + user.gender + \"'\").to.include(user.gender);\r",
+							"});\r",
+							"\r",
+							"// Check age is an integer (and within reasonable range if you want)\r",
+							"pm.test(\"User age is a positive integer\", function () {\r",
+							"    pm.expect(user.age, \"Age is not an integer or negative: found '\" + user.age + \"'\").to.be.a(\"number\").and.satisfy(Number.isInteger).and.above(0);\r",
+							"});\r",
+							"pm.test(\"User age is within reasonable range\", function () {\r",
+							"    pm.expect(user.age, \"Age is not in range 0-150: found '\" + user.age + \"'\").to.be.within(0, 150);\r",
+							"});\r",
+							"\r",
+							"// Check registrationDate is a valid ISO date-time string\r",
+							"pm.test(\"User registrationDate is valid ISO date-time\", function () {\r",
+							"    pm.expect(user.registrationDate, \"registrationDate is missing\").to.be.a(\"string\");\r",
+							"\r",
+							"    const regDate = new Date(user.registrationDate);\r",
+							"    pm.expect(isNaN(regDate.getTime()), \"registrationDate is not a valid date: found '\" + user.registrationDate + \"'\").to.equal(false);\r",
+							"\r",
+							"    // Optional: Check registrationDate is in reasonable range\r",
+							"    const minDate = new Date(\"1900-01-01T00:00:00Z\");\r",
+							"    const maxDate = new Date();\r",
+							"    pm.expect(regDate >= minDate && regDate <= maxDate, \"registrationDate is out of allowed range: found '\" + user.registrationDate + \"'\")\r",
+							"        .to.equal(true);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}user/33",
+					"host": [
+						"{{baseUrl}}user"
+					],
+					"path": [
+						"33"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get User Info by ID 94 male",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const jsonData = pm.response.json();\r",
+							"const user = jsonData.user;\r",
+							"\r",
+							"// Extract ID from the request URL\r",
+							"const requestUrl = pm.request.url.toString();\r",
+							"const idFromUrl = parseInt(requestUrl.split('/').pop(), 10);\r",
+							"\r",
+							"// Check returned ID matches ID from URL\r",
+							"pm.test(\"User ID matches ID in URL\", function () {\r",
+							"    pm.expect(user.id, \"Returned user.id does not match ID in URL: expected \" + idFromUrl + \", got \" + user.id)\r",
+							"      .to.eql(idFromUrl);\r",
+							"});\r",
+							"\r",
+							"// Check ID is a positive integer\r",
+							"pm.test(\"User ID is a positive integer\", function () {\r",
+							"    pm.expect(user.id, \"ID is not a positive integer: found '\" + user.id + \"'\").to.be.a(\"number\").and.above(0);\r",
+							"});\r",
+							"\r",
+							"// Check user name is a string\r",
+							"pm.test(\"User name is a string\", function () {\r",
+							"    pm.expect(user.name, \"Name is not a string: found '\" + user.name + \"'\").to.be.a(\"string\");\r",
+							"});\r",
+							"\r",
+							"// Check city is a string\r",
+							"pm.test(\"User city is a string\", function () {\r",
+							"    pm.expect(user.city, \"City is not a string: found '\" + user.city + \"'\").to.be.a(\"string\");\r",
+							"});\r",
+							"\r",
+							"// Check gender against updated enum\r",
+							"pm.test(\"User has valid gender\", function () {\r",
+							"    pm.expect([\"male\", \"female\", \"magic\", \"McCloud\"], \"Gender is not valid: found '\" + user.gender + \"'\").to.include(user.gender);\r",
+							"});\r",
+							"\r",
+							"// Check age is an integer (and within reasonable range if you want)\r",
+							"pm.test(\"User age is a positive integer\", function () {\r",
+							"    pm.expect(user.age, \"Age is not an integer or negative: found '\" + user.age + \"'\").to.be.a(\"number\").and.satisfy(Number.isInteger).and.above(0);\r",
+							"});\r",
+							"pm.test(\"User age is within reasonable range\", function () {\r",
+							"    pm.expect(user.age, \"Age is not in range 0-150: found '\" + user.age + \"'\").to.be.within(0, 150);\r",
+							"});\r",
+							"\r",
+							"// Check registrationDate is a valid ISO date-time string\r",
+							"pm.test(\"User registrationDate is valid ISO date-time\", function () {\r",
+							"    pm.expect(user.registrationDate, \"registrationDate is missing\").to.be.a(\"string\");\r",
+							"\r",
+							"    const regDate = new Date(user.registrationDate);\r",
+							"    pm.expect(isNaN(regDate.getTime()), \"registrationDate is not a valid date: found '\" + user.registrationDate + \"'\").to.equal(false);\r",
+							"\r",
+							"    // Optional: Check registrationDate is in reasonable range\r",
+							"    const minDate = new Date(\"1900-01-01T00:00:00Z\");\r",
+							"    const maxDate = new Date();\r",
+							"    pm.expect(regDate >= minDate && regDate <= maxDate, \"registrationDate is out of allowed range: found '\" + user.registrationDate + \"'\")\r",
+							"        .to.equal(true);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}user/94",
+					"host": [
+						"{{baseUrl}}user"
+					],
+					"path": [
+						"94"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get User Info by ID 501 male",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const jsonData = pm.response.json();\r",
+							"const user = jsonData.user;\r",
+							"\r",
+							"// Extract ID from the request URL\r",
+							"const requestUrl = pm.request.url.toString();\r",
+							"const idFromUrl = parseInt(requestUrl.split('/').pop(), 10);\r",
+							"\r",
+							"// Check returned ID matches ID from URL\r",
+							"pm.test(\"User ID matches ID in URL\", function () {\r",
+							"    pm.expect(user.id, \"Returned user.id does not match ID in URL: expected \" + idFromUrl + \", got \" + user.id)\r",
+							"      .to.eql(idFromUrl);\r",
+							"});\r",
+							"\r",
+							"// Check ID is a positive integer\r",
+							"pm.test(\"User ID is a positive integer\", function () {\r",
+							"    pm.expect(user.id, \"ID is not a positive integer: found '\" + user.id + \"'\").to.be.a(\"number\").and.above(0);\r",
+							"});\r",
+							"\r",
+							"// Check user name is a string\r",
+							"pm.test(\"User name is a string\", function () {\r",
+							"    pm.expect(user.name, \"Name is not a string: found '\" + user.name + \"'\").to.be.a(\"string\");\r",
+							"});\r",
+							"\r",
+							"// Check city is a string\r",
+							"pm.test(\"User city is a string\", function () {\r",
+							"    pm.expect(user.city, \"City is not a string: found '\" + user.city + \"'\").to.be.a(\"string\");\r",
+							"});\r",
+							"\r",
+							"// Check gender against updated enum\r",
+							"pm.test(\"User has valid gender\", function () {\r",
+							"    pm.expect([\"male\", \"female\", \"magic\", \"McCloud\"], \"Gender is not valid: found '\" + user.gender + \"'\").to.include(user.gender);\r",
+							"});\r",
+							"\r",
+							"// Check age is an integer (and within reasonable range if you want)\r",
+							"pm.test(\"User age is a positive integer\", function () {\r",
+							"    pm.expect(user.age, \"Age is not an integer or negative: found '\" + user.age + \"'\").to.be.a(\"number\").and.satisfy(Number.isInteger).and.above(0);\r",
+							"});\r",
+							"pm.test(\"User age is within reasonable range\", function () {\r",
+							"    pm.expect(user.age, \"Age is not in range 0-150: found '\" + user.age + \"'\").to.be.within(0, 150);\r",
+							"});\r",
+							"\r",
+							"// Check registrationDate is a valid ISO date-time string\r",
+							"pm.test(\"User registrationDate is valid ISO date-time\", function () {\r",
+							"    pm.expect(user.registrationDate, \"registrationDate is missing\").to.be.a(\"string\");\r",
+							"\r",
+							"    const regDate = new Date(user.registrationDate);\r",
+							"    pm.expect(isNaN(regDate.getTime()), \"registrationDate is not a valid date: found '\" + user.registrationDate + \"'\").to.equal(false);\r",
+							"\r",
+							"    // Optional: Check registrationDate is in reasonable range\r",
+							"    const minDate = new Date(\"1900-01-01T00:00:00Z\");\r",
+							"    const maxDate = new Date();\r",
+							"    pm.expect(regDate >= minDate && regDate <= maxDate, \"registrationDate is out of allowed range: found '\" + user.registrationDate + \"'\")\r",
+							"        .to.equal(true);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}user/501",
+					"host": [
+						"{{baseUrl}}user"
+					],
+					"path": [
+						"501"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get User Info by ID 911 male",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const jsonData = pm.response.json();\r",
+							"const user = jsonData.user;\r",
+							"\r",
+							"// Extract ID from the request URL\r",
+							"const requestUrl = pm.request.url.toString();\r",
+							"const idFromUrl = parseInt(requestUrl.split('/').pop(), 10);\r",
+							"\r",
+							"// Check returned ID matches ID from URL\r",
+							"pm.test(\"User ID matches ID in URL\", function () {\r",
+							"    pm.expect(user.id, \"Returned user.id does not match ID in URL: expected \" + idFromUrl + \", got \" + user.id)\r",
+							"      .to.eql(idFromUrl);\r",
+							"});\r",
+							"\r",
+							"// Check ID is a positive integer\r",
+							"pm.test(\"User ID is a positive integer\", function () {\r",
+							"    pm.expect(user.id, \"ID is not a positive integer: found '\" + user.id + \"'\").to.be.a(\"number\").and.above(0);\r",
+							"});\r",
+							"\r",
+							"// Check user name is a string\r",
+							"pm.test(\"User name is a string\", function () {\r",
+							"    pm.expect(user.name, \"Name is not a string: found '\" + user.name + \"'\").to.be.a(\"string\");\r",
+							"});\r",
+							"\r",
+							"// Check city is a string\r",
+							"pm.test(\"User city is a string\", function () {\r",
+							"    pm.expect(user.city, \"City is not a string: found '\" + user.city + \"'\").to.be.a(\"string\");\r",
+							"});\r",
+							"\r",
+							"// Check gender against updated enum\r",
+							"pm.test(\"User has valid gender\", function () {\r",
+							"    pm.expect([\"male\", \"female\", \"magic\", \"McCloud\"], \"Gender is not valid: found '\" + user.gender + \"'\").to.include(user.gender);\r",
+							"});\r",
+							"\r",
+							"// Check age is an integer (and within reasonable range if you want)\r",
+							"pm.test(\"User age is a positive integer\", function () {\r",
+							"    pm.expect(user.age, \"Age is not an integer or negative: found '\" + user.age + \"'\").to.be.a(\"number\").and.satisfy(Number.isInteger).and.above(0);\r",
+							"});\r",
+							"pm.test(\"User age is within reasonable range\", function () {\r",
+							"    pm.expect(user.age, \"Age is not in range 0-150: found '\" + user.age + \"'\").to.be.within(0, 150);\r",
+							"});\r",
+							"\r",
+							"// Check registrationDate is a valid ISO date-time string\r",
+							"pm.test(\"User registrationDate is valid ISO date-time\", function () {\r",
+							"    pm.expect(user.registrationDate, \"registrationDate is missing\").to.be.a(\"string\");\r",
+							"\r",
+							"    const regDate = new Date(user.registrationDate);\r",
+							"    pm.expect(isNaN(regDate.getTime()), \"registrationDate is not a valid date: found '\" + user.registrationDate + \"'\").to.equal(false);\r",
+							"\r",
+							"    // Optional: Check registrationDate is in reasonable range\r",
+							"    const minDate = new Date(\"1900-01-01T00:00:00Z\");\r",
+							"    const maxDate = new Date();\r",
+							"    pm.expect(regDate >= minDate && regDate <= maxDate, \"registrationDate is out of allowed range: found '\" + user.registrationDate + \"'\")\r",
+							"        .to.equal(true);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}user/911",
+					"host": [
+						"{{baseUrl}}user"
+					],
+					"path": [
+						"911"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get User Info by ID 5 female",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const jsonData = pm.response.json();\r",
+							"const user = jsonData.user;\r",
+							"\r",
+							"// Extract ID from the request URL\r",
+							"const requestUrl = pm.request.url.toString();\r",
+							"const idFromUrl = parseInt(requestUrl.split('/').pop(), 10);\r",
+							"\r",
+							"// Check returned ID matches ID from URL\r",
+							"pm.test(\"User ID matches ID in URL\", function () {\r",
+							"    pm.expect(user.id, \"Returned user.id does not match ID in URL: expected \" + idFromUrl + \", got \" + user.id)\r",
+							"      .to.eql(idFromUrl);\r",
+							"});\r",
+							"\r",
+							"// Check ID is a positive integer\r",
+							"pm.test(\"User ID is a positive integer\", function () {\r",
+							"    pm.expect(user.id, \"ID is not a positive integer: found '\" + user.id + \"'\").to.be.a(\"number\").and.above(0);\r",
+							"});\r",
+							"\r",
+							"// Check user name is a string\r",
+							"pm.test(\"User name is a string\", function () {\r",
+							"    pm.expect(user.name, \"Name is not a string: found '\" + user.name + \"'\").to.be.a(\"string\");\r",
+							"});\r",
+							"\r",
+							"// Check city is a string\r",
+							"pm.test(\"User city is a string\", function () {\r",
+							"    pm.expect(user.city, \"City is not a string: found '\" + user.city + \"'\").to.be.a(\"string\");\r",
+							"});\r",
+							"\r",
+							"// Check gender against updated enum\r",
+							"pm.test(\"User has valid gender\", function () {\r",
+							"    pm.expect([\"male\", \"female\", \"magic\", \"McCloud\"], \"Gender is not valid: found '\" + user.gender + \"'\").to.include(user.gender);\r",
+							"});\r",
+							"\r",
+							"// Check age is an integer (and within reasonable range if you want)\r",
+							"pm.test(\"User age is a positive integer\", function () {\r",
+							"    pm.expect(user.age, \"Age is not an integer or negative: found '\" + user.age + \"'\").to.be.a(\"number\").and.satisfy(Number.isInteger).and.above(0);\r",
+							"});\r",
+							"pm.test(\"User age is within reasonable range\", function () {\r",
+							"    pm.expect(user.age, \"Age is not in range 0-150: found '\" + user.age + \"'\").to.be.within(0, 150);\r",
+							"});\r",
+							"\r",
+							"// Check registrationDate is a valid ISO date-time string\r",
+							"pm.test(\"User registrationDate is valid ISO date-time\", function () {\r",
+							"    pm.expect(user.registrationDate, \"registrationDate is missing\").to.be.a(\"string\");\r",
+							"\r",
+							"    const regDate = new Date(user.registrationDate);\r",
+							"    pm.expect(isNaN(regDate.getTime()), \"registrationDate is not a valid date: found '\" + user.registrationDate + \"'\").to.equal(false);\r",
+							"\r",
+							"    // Optional: Check registrationDate is in reasonable range\r",
+							"    const minDate = new Date(\"1900-01-01T00:00:00Z\");\r",
+							"    const maxDate = new Date();\r",
+							"    pm.expect(regDate >= minDate && regDate <= maxDate, \"registrationDate is out of allowed range: found '\" + user.registrationDate + \"'\")\r",
+							"        .to.equal(true);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}user/5",
+					"host": [
+						"{{baseUrl}}user"
+					],
+					"path": [
+						"5"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get User Info by ID 15 female",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const jsonData = pm.response.json();\r",
+							"const user = jsonData.user;\r",
+							"\r",
+							"// Extract ID from the request URL\r",
+							"const requestUrl = pm.request.url.toString();\r",
+							"const idFromUrl = parseInt(requestUrl.split('/').pop(), 10);\r",
+							"\r",
+							"// Check returned ID matches ID from URL\r",
+							"pm.test(\"User ID matches ID in URL\", function () {\r",
+							"    pm.expect(user.id, \"Returned user.id does not match ID in URL: expected \" + idFromUrl + \", got \" + user.id)\r",
+							"      .to.eql(idFromUrl);\r",
+							"});\r",
+							"\r",
+							"// Check ID is a positive integer\r",
+							"pm.test(\"User ID is a positive integer\", function () {\r",
+							"    pm.expect(user.id, \"ID is not a positive integer: found '\" + user.id + \"'\").to.be.a(\"number\").and.above(0);\r",
+							"});\r",
+							"\r",
+							"// Check user name is a string\r",
+							"pm.test(\"User name is a string\", function () {\r",
+							"    pm.expect(user.name, \"Name is not a string: found '\" + user.name + \"'\").to.be.a(\"string\");\r",
+							"});\r",
+							"\r",
+							"// Check city is a string\r",
+							"pm.test(\"User city is a string\", function () {\r",
+							"    pm.expect(user.city, \"City is not a string: found '\" + user.city + \"'\").to.be.a(\"string\");\r",
+							"});\r",
+							"\r",
+							"// Check gender against updated enum\r",
+							"pm.test(\"User has valid gender\", function () {\r",
+							"    pm.expect([\"male\", \"female\", \"magic\", \"McCloud\"], \"Gender is not valid: found '\" + user.gender + \"'\").to.include(user.gender);\r",
+							"});\r",
+							"\r",
+							"// Check age is an integer (and within reasonable range if you want)\r",
+							"pm.test(\"User age is a positive integer\", function () {\r",
+							"    pm.expect(user.age, \"Age is not an integer or negative: found '\" + user.age + \"'\").to.be.a(\"number\").and.satisfy(Number.isInteger).and.above(0);\r",
+							"});\r",
+							"pm.test(\"User age is within reasonable range\", function () {\r",
+							"    pm.expect(user.age, \"Age is not in range 0-150: found '\" + user.age + \"'\").to.be.within(0, 150);\r",
+							"});\r",
+							"\r",
+							"// Check registrationDate is a valid ISO date-time string\r",
+							"pm.test(\"User registrationDate is valid ISO date-time\", function () {\r",
+							"    pm.expect(user.registrationDate, \"registrationDate is missing\").to.be.a(\"string\");\r",
+							"\r",
+							"    const regDate = new Date(user.registrationDate);\r",
+							"    pm.expect(isNaN(regDate.getTime()), \"registrationDate is not a valid date: found '\" + user.registrationDate + \"'\").to.equal(false);\r",
+							"\r",
+							"    // Optional: Check registrationDate is in reasonable range\r",
+							"    const minDate = new Date(\"1900-01-01T00:00:00Z\");\r",
+							"    const maxDate = new Date();\r",
+							"    pm.expect(regDate >= minDate && regDate <= maxDate, \"registrationDate is out of allowed range: found '\" + user.registrationDate + \"'\")\r",
+							"        .to.equal(true);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}user/15",
+					"host": [
+						"{{baseUrl}}user"
+					],
+					"path": [
+						"15"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get User Info by ID 16 female",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const jsonData = pm.response.json();\r",
+							"const user = jsonData.user;\r",
+							"\r",
+							"// Extract ID from the request URL\r",
+							"const requestUrl = pm.request.url.toString();\r",
+							"const idFromUrl = parseInt(requestUrl.split('/').pop(), 10);\r",
+							"\r",
+							"// Check returned ID matches ID from URL\r",
+							"pm.test(\"User ID matches ID in URL\", function () {\r",
+							"    pm.expect(user.id, \"Returned user.id does not match ID in URL: expected \" + idFromUrl + \", got \" + user.id)\r",
+							"      .to.eql(idFromUrl);\r",
+							"});\r",
+							"\r",
+							"// Check ID is a positive integer\r",
+							"pm.test(\"User ID is a positive integer\", function () {\r",
+							"    pm.expect(user.id, \"ID is not a positive integer: found '\" + user.id + \"'\").to.be.a(\"number\").and.above(0);\r",
+							"});\r",
+							"\r",
+							"// Check user name is a string\r",
+							"pm.test(\"User name is a string\", function () {\r",
+							"    pm.expect(user.name, \"Name is not a string: found '\" + user.name + \"'\").to.be.a(\"string\");\r",
+							"});\r",
+							"\r",
+							"// Check city is a string\r",
+							"pm.test(\"User city is a string\", function () {\r",
+							"    pm.expect(user.city, \"City is not a string: found '\" + user.city + \"'\").to.be.a(\"string\");\r",
+							"});\r",
+							"\r",
+							"// Check gender against updated enum\r",
+							"pm.test(\"User has valid gender\", function () {\r",
+							"    pm.expect([\"male\", \"female\", \"magic\", \"McCloud\"], \"Gender is not valid: found '\" + user.gender + \"'\").to.include(user.gender);\r",
+							"});\r",
+							"\r",
+							"// Check age is an integer (and within reasonable range if you want)\r",
+							"pm.test(\"User age is a positive integer\", function () {\r",
+							"    pm.expect(user.age, \"Age is not an integer or negative: found '\" + user.age + \"'\").to.be.a(\"number\").and.satisfy(Number.isInteger).and.above(0);\r",
+							"});\r",
+							"pm.test(\"User age is within reasonable range\", function () {\r",
+							"    pm.expect(user.age, \"Age is not in range 0-150: found '\" + user.age + \"'\").to.be.within(0, 150);\r",
+							"});\r",
+							"\r",
+							"// Check registrationDate is a valid ISO date-time string\r",
+							"pm.test(\"User registrationDate is valid ISO date-time\", function () {\r",
+							"    pm.expect(user.registrationDate, \"registrationDate is missing\").to.be.a(\"string\");\r",
+							"\r",
+							"    const regDate = new Date(user.registrationDate);\r",
+							"    pm.expect(isNaN(regDate.getTime()), \"registrationDate is not a valid date: found '\" + user.registrationDate + \"'\").to.equal(false);\r",
+							"\r",
+							"    // Optional: Check registrationDate is in reasonable range\r",
+							"    const minDate = new Date(\"1900-01-01T00:00:00Z\");\r",
+							"    const maxDate = new Date();\r",
+							"    pm.expect(regDate >= minDate && regDate <= maxDate, \"registrationDate is out of allowed range: found '\" + user.registrationDate + \"'\")\r",
+							"        .to.equal(true);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}user/16",
+					"host": [
+						"{{baseUrl}}user"
+					],
+					"path": [
+						"16"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get User Info by ID 300 female",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const jsonData = pm.response.json();\r",
+							"const user = jsonData.user;\r",
+							"\r",
+							"// Extract ID from the request URL\r",
+							"const requestUrl = pm.request.url.toString();\r",
+							"const idFromUrl = parseInt(requestUrl.split('/').pop(), 10);\r",
+							"\r",
+							"// Check returned ID matches ID from URL\r",
+							"pm.test(\"User ID matches ID in URL\", function () {\r",
+							"    pm.expect(user.id, \"Returned user.id does not match ID in URL: expected \" + idFromUrl + \", got \" + user.id)\r",
+							"      .to.eql(idFromUrl);\r",
+							"});\r",
+							"\r",
+							"// Check ID is a positive integer\r",
+							"pm.test(\"User ID is a positive integer\", function () {\r",
+							"    pm.expect(user.id, \"ID is not a positive integer: found '\" + user.id + \"'\").to.be.a(\"number\").and.above(0);\r",
+							"});\r",
+							"\r",
+							"// Check user name is a string\r",
+							"pm.test(\"User name is a string\", function () {\r",
+							"    pm.expect(user.name, \"Name is not a string: found '\" + user.name + \"'\").to.be.a(\"string\");\r",
+							"});\r",
+							"\r",
+							"// Check city is a string\r",
+							"pm.test(\"User city is a string\", function () {\r",
+							"    pm.expect(user.city, \"City is not a string: found '\" + user.city + \"'\").to.be.a(\"string\");\r",
+							"});\r",
+							"\r",
+							"// Check gender against updated enum\r",
+							"pm.test(\"User has valid gender\", function () {\r",
+							"    pm.expect([\"male\", \"female\", \"magic\", \"McCloud\"], \"Gender is not valid: found '\" + user.gender + \"'\").to.include(user.gender);\r",
+							"});\r",
+							"\r",
+							"// Check age is an integer (and within reasonable range if you want)\r",
+							"pm.test(\"User age is a positive integer\", function () {\r",
+							"    pm.expect(user.age, \"Age is not an integer or negative: found '\" + user.age + \"'\").to.be.a(\"number\").and.satisfy(Number.isInteger).and.above(0);\r",
+							"});\r",
+							"pm.test(\"User age is within reasonable range\", function () {\r",
+							"    pm.expect(user.age, \"Age is not in range 0-150: found '\" + user.age + \"'\").to.be.within(0, 150);\r",
+							"});\r",
+							"\r",
+							"// Check registrationDate is a valid ISO date-time string\r",
+							"pm.test(\"User registrationDate is valid ISO date-time\", function () {\r",
+							"    pm.expect(user.registrationDate, \"registrationDate is missing\").to.be.a(\"string\");\r",
+							"\r",
+							"    const regDate = new Date(user.registrationDate);\r",
+							"    pm.expect(isNaN(regDate.getTime()), \"registrationDate is not a valid date: found '\" + user.registrationDate + \"'\").to.equal(false);\r",
+							"\r",
+							"    // Optional: Check registrationDate is in reasonable range\r",
+							"    const minDate = new Date(\"1900-01-01T00:00:00Z\");\r",
+							"    const maxDate = new Date();\r",
+							"    pm.expect(regDate >= minDate && regDate <= maxDate, \"registrationDate is out of allowed range: found '\" + user.registrationDate + \"'\")\r",
+							"        .to.equal(true);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}user/300",
+					"host": [
+						"{{baseUrl}}user"
+					],
+					"path": [
+						"300"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get User Info by ID 502 female",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const jsonData = pm.response.json();\r",
+							"const user = jsonData.user;\r",
+							"\r",
+							"// Extract ID from the request URL\r",
+							"const requestUrl = pm.request.url.toString();\r",
+							"const idFromUrl = parseInt(requestUrl.split('/').pop(), 10);\r",
+							"\r",
+							"// Check returned ID matches ID from URL\r",
+							"pm.test(\"User ID matches ID in URL\", function () {\r",
+							"    pm.expect(user.id, \"Returned user.id does not match ID in URL: expected \" + idFromUrl + \", got \" + user.id)\r",
+							"      .to.eql(idFromUrl);\r",
+							"});\r",
+							"\r",
+							"// Check ID is a positive integer\r",
+							"pm.test(\"User ID is a positive integer\", function () {\r",
+							"    pm.expect(user.id, \"ID is not a positive integer: found '\" + user.id + \"'\").to.be.a(\"number\").and.above(0);\r",
+							"});\r",
+							"\r",
+							"// Check user name is a string\r",
+							"pm.test(\"User name is a string\", function () {\r",
+							"    pm.expect(user.name, \"Name is not a string: found '\" + user.name + \"'\").to.be.a(\"string\");\r",
+							"});\r",
+							"\r",
+							"// Check city is a string\r",
+							"pm.test(\"User city is a string\", function () {\r",
+							"    pm.expect(user.city, \"City is not a string: found '\" + user.city + \"'\").to.be.a(\"string\");\r",
+							"});\r",
+							"\r",
+							"// Check gender against updated enum\r",
+							"pm.test(\"User has valid gender\", function () {\r",
+							"    pm.expect([\"male\", \"female\", \"magic\", \"McCloud\"], \"Gender is not valid: found '\" + user.gender + \"'\").to.include(user.gender);\r",
+							"});\r",
+							"\r",
+							"// Check age is an integer (and within reasonable range if you want)\r",
+							"pm.test(\"User age is a positive integer\", function () {\r",
+							"    pm.expect(user.age, \"Age is not an integer or negative: found '\" + user.age + \"'\").to.be.a(\"number\").and.satisfy(Number.isInteger).and.above(0);\r",
+							"});\r",
+							"pm.test(\"User age is within reasonable range\", function () {\r",
+							"    pm.expect(user.age, \"Age is not in range 0-150: found '\" + user.age + \"'\").to.be.within(0, 150);\r",
+							"});\r",
+							"\r",
+							"// Check registrationDate is a valid ISO date-time string\r",
+							"pm.test(\"User registrationDate is valid ISO date-time\", function () {\r",
+							"    pm.expect(user.registrationDate, \"registrationDate is missing\").to.be.a(\"string\");\r",
+							"\r",
+							"    const regDate = new Date(user.registrationDate);\r",
+							"    pm.expect(isNaN(regDate.getTime()), \"registrationDate is not a valid date: found '\" + user.registrationDate + \"'\").to.equal(false);\r",
+							"\r",
+							"    // Optional: Check registrationDate is in reasonable range\r",
+							"    const minDate = new Date(\"1900-01-01T00:00:00Z\");\r",
+							"    const maxDate = new Date();\r",
+							"    pm.expect(regDate >= minDate && regDate <= maxDate, \"registrationDate is out of allowed range: found '\" + user.registrationDate + \"'\")\r",
+							"        .to.equal(true);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}user/502",
+					"host": [
+						"{{baseUrl}}user"
+					],
+					"path": [
+						"502"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get User Info by ID 503 female",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const jsonData = pm.response.json();\r",
+							"const user = jsonData.user;\r",
+							"\r",
+							"// Extract ID from the request URL\r",
+							"const requestUrl = pm.request.url.toString();\r",
+							"const idFromUrl = parseInt(requestUrl.split('/').pop(), 10);\r",
+							"\r",
+							"// Check returned ID matches ID from URL\r",
+							"pm.test(\"User ID matches ID in URL\", function () {\r",
+							"    pm.expect(user.id, \"Returned user.id does not match ID in URL: expected \" + idFromUrl + \", got \" + user.id)\r",
+							"      .to.eql(idFromUrl);\r",
+							"});\r",
+							"\r",
+							"// Check ID is a positive integer\r",
+							"pm.test(\"User ID is a positive integer\", function () {\r",
+							"    pm.expect(user.id, \"ID is not a positive integer: found '\" + user.id + \"'\").to.be.a(\"number\").and.above(0);\r",
+							"});\r",
+							"\r",
+							"// Check user name is a string\r",
+							"pm.test(\"User name is a string\", function () {\r",
+							"    pm.expect(user.name, \"Name is not a string: found '\" + user.name + \"'\").to.be.a(\"string\");\r",
+							"});\r",
+							"\r",
+							"// Check city is a string\r",
+							"pm.test(\"User city is a string\", function () {\r",
+							"    pm.expect(user.city, \"City is not a string: found '\" + user.city + \"'\").to.be.a(\"string\");\r",
+							"});\r",
+							"\r",
+							"// Check gender against updated enum\r",
+							"pm.test(\"User has valid gender\", function () {\r",
+							"    pm.expect([\"male\", \"female\", \"magic\", \"McCloud\"], \"Gender is not valid: found '\" + user.gender + \"'\").to.include(user.gender);\r",
+							"});\r",
+							"\r",
+							"// Check age is an integer (and within reasonable range if you want)\r",
+							"pm.test(\"User age is a positive integer\", function () {\r",
+							"    pm.expect(user.age, \"Age is not an integer or negative: found '\" + user.age + \"'\").to.be.a(\"number\").and.satisfy(Number.isInteger).and.above(0);\r",
+							"});\r",
+							"pm.test(\"User age is within reasonable range\", function () {\r",
+							"    pm.expect(user.age, \"Age is not in range 0-150: found '\" + user.age + \"'\").to.be.within(0, 150);\r",
+							"});\r",
+							"\r",
+							"// Check registrationDate is a valid ISO date-time string\r",
+							"pm.test(\"User registrationDate is valid ISO date-time\", function () {\r",
+							"    pm.expect(user.registrationDate, \"registrationDate is missing\").to.be.a(\"string\");\r",
+							"\r",
+							"    const regDate = new Date(user.registrationDate);\r",
+							"    pm.expect(isNaN(regDate.getTime()), \"registrationDate is not a valid date: found '\" + user.registrationDate + \"'\").to.equal(false);\r",
+							"\r",
+							"    // Optional: Check registrationDate is in reasonable range\r",
+							"    const minDate = new Date(\"1900-01-01T00:00:00Z\");\r",
+							"    const maxDate = new Date();\r",
+							"    pm.expect(regDate >= minDate && regDate <= maxDate, \"registrationDate is out of allowed range: found '\" + user.registrationDate + \"'\")\r",
+							"        .to.equal(true);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}user/503",
+					"host": [
+						"{{baseUrl}}user"
+					],
+					"path": [
+						"503"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
